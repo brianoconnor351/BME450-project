@@ -1,0 +1,82 @@
+Loading dataset...
+Dataset size: 50000
+Positive: 25000, Negative: 25000
+Preprocessing text...
+Vocabulary size: 10000
+Train size: 40000, Test size: 10000
+
+Using device: cpu
+
+============================================================
+Training: Baseline  - Small
+  embed_dim=64, hidden_dim=128, dropout=0.3, lr=0.001
+============================================================
+  Epoch 1/5 | Train Loss: 0.5198, Train Acc: 73.88% | Test Loss: 0.3835, Test Acc: 83.41%, F1: 0.8388
+  Epoch 2/5 | Train Loss: 0.3407, Train Acc: 85.56% | Test Loss: 0.3260, Test Acc: 86.15%, F1: 0.8618
+  Epoch 3/5 | Train Loss: 0.2854, Train Acc: 88.23% | Test Loss: 0.3087, Test Acc: 86.76%, F1: 0.8706
+  Epoch 4/5 | Train Loss: 0.2525, Train Acc: 89.84% | Test Loss: 0.3032, Test Acc: 86.92%, F1: 0.8718
+  Epoch 5/5 | Train Loss: 0.2325, Train Acc: 90.86% | Test Loss: 0.3088, Test Acc: 86.87%, F1: 0.8686
+
+============================================================
+Training: Baseline  - Large
+  embed_dim=128, hidden_dim=256, dropout=0.5, lr=0.001
+============================================================
+  Epoch 1/5 | Train Loss: 0.4848, Train Acc: 75.88% | Test Loss: 0.3542, Test Acc: 84.50%, F1: 0.8505
+  Epoch 2/5 | Train Loss: 0.3163, Train Acc: 86.78% | Test Loss: 0.3122, Test Acc: 86.41%, F1: 0.8693
+  Epoch 3/5 | Train Loss: 0.2658, Train Acc: 89.19% | Test Loss: 0.3024, Test Acc: 87.17%, F1: 0.8738
+  Epoch 4/5 | Train Loss: 0.2366, Train Acc: 90.72% | Test Loss: 0.3058, Test Acc: 87.25%, F1: 0.8760
+  Epoch 5/5 | Train Loss: 0.2148, Train Acc: 91.60% | Test Loss: 0.3061, Test Acc: 87.30%, F1: 0.8756
+
+============================================================
+Training: LSTM      - Small
+  embed_dim=64, hidden_dim=128, dropout=0.3, lr=0.001
+============================================================
+  Epoch 1/5 | Train Loss: 0.6929, Train Acc: 51.28% | Test Loss: 0.6940, Test Acc: 49.61%, F1: 0.0000
+  Epoch 2/5 | Train Loss: 0.6870, Train Acc: 53.56% | Test Loss: 0.6811, Test Acc: 56.32%, F1: 0.3502
+  Epoch 3/5 | Train Loss: 0.6864, Train Acc: 53.41% | Test Loss: 0.6932, Test Acc: 50.39%, F1: 0.6701
+  Epoch 4/5 | Train Loss: 0.6933, Train Acc: 50.08% | Test Loss: 0.6931, Test Acc: 51.04%, F1: 0.6489
+  Epoch 5/5 | Train Loss: 0.6837, Train Acc: 53.81% | Test Loss: 0.6999, Test Acc: 58.09%, F1: 0.7006
+
+============================================================
+Training: LSTM      - Large
+  embed_dim=128, hidden_dim=256, dropout=0.5, lr=0.0005
+============================================================
+  Epoch 1/5 | Train Loss: 0.6917, Train Acc: 51.68% | Test Loss: 0.6892, Test Acc: 52.21%, F1: 0.6608
+  Epoch 2/5 | Train Loss: 0.6894, Train Acc: 53.26% | Test Loss: 0.6903, Test Acc: 53.36%, F1: 0.6568
+  Epoch 3/5 | Train Loss: 0.6895, Train Acc: 53.14% | Test Loss: 0.6890, Test Acc: 53.45%, F1: 0.6585
+  Epoch 4/5 | Train Loss: 0.6889, Train Acc: 53.16% | Test Loss: 0.6879, Test Acc: 53.69%, F1: 0.6628
+  Epoch 5/5 | Train Loss: 0.6890, Train Acc: 52.84% | Test Loss: 0.6931, Test Acc: 50.39%, F1: 0.6701
+
+============================================================
+Training: GRU       - Small
+  embed_dim=64, hidden_dim=128, dropout=0.3, lr=0.001
+============================================================
+  Epoch 1/5 | Train Loss: 0.6955, Train Acc: 51.12% | Test Loss: 0.6939, Test Acc: 50.72%, F1: 0.6680
+  Epoch 2/5 | Train Loss: 0.6933, Train Acc: 50.87% | Test Loss: 0.6687, Test Acc: 62.21%, F1: 0.5305
+  Epoch 3/5 | Train Loss: 0.4281, Train Acc: 80.09% | Test Loss: 0.3308, Test Acc: 85.72%, F1: 0.8655
+  Epoch 4/5 | Train Loss: 0.2847, Train Acc: 88.14% | Test Loss: 0.2939, Test Acc: 87.26%, F1: 0.8716
+  Epoch 5/5 | Train Loss: 0.2311, Train Acc: 90.77% | Test Loss: 0.2994, Test Acc: 87.69%, F1: 0.8766
+
+
+============================================================
+           FINAL RESULTS SUMMARY
+============================================================
+Model                       Test Acc   F1 Score
+------------------------------------------------------------
+Baseline  - Small             86.87%     0.8686
+Baseline  - Large             87.30%     0.8756
+LSTM      - Small             58.09%     0.7006
+LSTM      - Large             50.39%     0.6701
+GRU       - Small             87.69%     0.8766
+============================================================
+
+--- Sample Misclassified Reviews ---
+(Using best model: GRU       - Small)
+
+  Actual: Negative | Predicted: Positive
+
+  Actual: Negative | Predicted: Positive
+
+  Actual: Negative | Predicted: Positive
+
+Done! Results saved to model_comparison.png
